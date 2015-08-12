@@ -73,7 +73,9 @@ or
 ### Install Node.js/npm
 * curl --silent --location https://rpm.nodesource.com/setup | bash -
 * sudo yum install -y nodejs
+* sudo sed -i '/secure_path/ s/$/:usr\/local\/bin/' /etc/sudoers
 * sudo npm install express -g // test if npm was installed with nodejs
+
 
 * git clone https://github.com/isaacs/npm.git
 * cd npm
