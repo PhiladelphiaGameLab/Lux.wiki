@@ -47,33 +47,18 @@ or
 * sudo yum install -y lynx
 * sudo yum install -y prce-devel
 
-### Install Mongo
-* mkdir mongodb
-* cd mongodb
-* curl -O http://downloads.mongodb.org/linux/mongodb-linux-x86_64-2.6.1.tgz
-* tar -zxvf mongodb-linux-x86_64-2.6.1.tgz
-* cd ..
-* mkdir data
-* cd data
-* mkdir db
-* cd .. (twice)
-* echo 'alias startMongo=/home/ec2-user/mongodb/mongodb-linux-x86_64-2.6.1/bin/mongod --dbpath /home/ec2-user/data/db &' | sudo tee -a .bashrc
-* bash
-* startMongo
-
-// http://docs.mongodb.org/manual/tutorial/install-mongodb-on-amazon/
-// sudo yum install -y mongodb-org
-// sudo service mongod start
-
-### Install Lux
-* cd /var/www/html/
-* git clone https://github.com/PhiladelphiaGameLab/<repo>.git Main
-* git clone https://github.com/<username>/<repo>.git <name>
+### Install Mongo Simple
+* echo -e '[mongodb-org-3.0]\nname=MongoDB Repository\nbaseurl=https://repo.mongodb.org/yum/amazon/2013.03/mongodb-org/3.0/x86_64/\ngpgcheck=0\nenabled=1' | sudo tee /etc/yum.repos.d/mongodb-org-3.0.repo
+* sudo yum install -y mongodb-org
+* sudo service mongod start
 
 ### Install/Set-up Apache
 * sudo yum install -y httpd
 * sudo yum install -y httpd-devel
 * sudo service httpd start 
+
+### Install Lux
+* git clone https://github.com/PhiladelphiaGameLab/Lux.git /var/www/html/
 
 ### Install php/Mongoclient
 * sudo yum install -y php.x86_64
@@ -115,6 +100,19 @@ or
 * sudo ./bootstrap.sh
 * sudo ./b2 install (repeat until complete)
 
+### Install Mongo
+* mkdir mongodb
+* cd mongodb
+* curl -O http://downloads.mongodb.org/linux/mongodb-linux-x86_64-2.6.1.tgz
+* tar -zxvf mongodb-linux-x86_64-2.6.1.tgz
+* cd ..
+* mkdir data
+* cd data
+* mkdir db
+* cd .. (twice)
+* echo 'alias startMongo=/home/ec2-user/mongodb/mongodb-linux-x86_64-2.6.1/bin/mongod --dbpath /home/ec2-user/data/db &' | sudo tee -a .bashrc
+* bash
+* startMongo
 
 ### Install Mongo driver (and c++)
 * git clone https://github.com/mongodb/mongo-cxx-driver.git mongo
