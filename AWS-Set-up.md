@@ -38,7 +38,6 @@ or
 
 
 ### Setting up Amazon Web Services
-
 * sudo yum update
 * sudo yum install -y git 
 * sudo yum install -y gcc 
@@ -57,9 +56,6 @@ or
 * sudo yum install -y httpd-devel
 * sudo service httpd start 
 
-### Install Lux
-* git clone https://github.com/PhiladelphiaGameLab/Lux.git /var/www/html/
-
 ### Install php/Mongoclient
 * sudo yum install -y php.x86_64
 * sudo yum install -y php-devel
@@ -68,20 +64,69 @@ or
 * sudo pecl install mongo
 * echo 'extension=mongo.so' | sudo tee -a /etc/php.ini
 * sudo service httpd restart
-* php /var/www/html/Lux/tests/t_setup.php alpha59 Jake developer
  
 ### Install Node.js/npm
 * curl --silent --location https://rpm.nodesource.com/setup | bash -
 * sudo yum install -y nodejs
 * sudo sed -i '/secure_path/ s/$/:usr\/local\/bin/' /etc/sudoers
 * sudo npm install express -g // test if npm was installed with nodejs
-
-
+    * if the above command works without error- skip the next 3
 * git clone https://github.com/isaacs/npm.git
 * cd npm
 * sudo make install
 * sudo npm install express -g
 * sudo npm install forever -g
+
+### Install Lux
+* git clone https://github.com/PhiladelphiaGameLab/Lux.git /var/www/html/
+* php /var/www/html/Lux/tests/t_setup.php alpha59 Jake developer
+
+```bash 
+# Update System
+sudo yum update;
+
+# Add Paths to yum directory
+## This should have an arg passed in for the url
+echo -e '[mongodb-org-3.0]\nname=MongoDB Repository\nbaseurl=https://repo.mongodb.org/yum/amazon/2013.03/mongodb-org/3.0/x86_64/\ngpgcheck=0\nenabled=1' | sudo tee /etc/yum.repos.d/mongodb-org-3.0.repo;
+
+curl --silent --location https://rpm.nodesource.com/setup | bash -
+
+# Install available yum packages
+sudo yum install -y git 
+sudo yum install -y gcc 
+sudo yum install -y gcc-c++ 
+sudo yum install -y cmake 
+sudo yum install -y lynx 
+sudo yum install -y prce-devel 
+sudo yum install -y mongodb-org 
+sudo yum install -y httpd httpd-devel 
+sudo yum install -y php.x86_64
+sudo yum install -y php-devel
+sudo yum install -y openssl-devel
+sudo yum install -y php-pecl-apc
+sudo yum install -y nodejs
+sudo pecl install mongo
+
+# Correct set-up files
+echo 'extension=mongo.so' | sudo tee -a /etc/php.ini
+sudo sed -i '/secure_path/ s/$/:usr\/local\/bin/' /etc/sudoers
+
+# Install npm 
+git clone https://github.com/isaacs/npm.git 
+cd npm
+sudo make install
+sudo npm install express -g
+sudo npm install forever -g
+
+# Clone Lux directory 
+git clone https://github.com/PhiladelphiaGameLab/Lux.git /var/www/html/
+php /var/www/html/Lux/tests/t_setup.php alpha59 Jake developer
+
+# Start Services
+sudo service mongod start
+sudo service httpd start 
+
+```
 
 ---
 
