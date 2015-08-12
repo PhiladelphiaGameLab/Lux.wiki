@@ -39,15 +39,73 @@ or
 
 ### Setting up Amazon Web Services
 
-1. sudo yum update
-* sudo yum install git -y
-* sudo yum install gcc -y
-* sudo yum install gcc-c++ -y 
-* sudo yum install cmake -y
-* sudo yum install lynx -y
-* sudo yum prce-devel -y
+* sudo yum update
+* sudo yum install -y git 
+* sudo yum install -y gcc 
+* sudo yum install -y gcc-c++
+* sudo yum install -y cmake
+* sudo yum install -y lynx
+* sudo yum install -y prce-devel
+
+### Install Mongo
+* mkdir mongodb
+* cd mongodb
+* curl -O http://downloads.mongodb.org/linux/mongodb-linux-x86_64-2.6.1.tgz
+* tar -zxvf mongodb-linux-x86_64-2.6.1.tgz
+* cd ..
+* mkdir data
+* cd data
+* mkdir db
+* cd .. (twice)
+* echo 'alias startMongo=/home/ec2-user/mongodb/mongodb-linux-x86_64-2.6.1/bin/mongod --dbpath /home/ec2-user/data/db &' | sudo tee -a .bashrc
+* bash
+* startMongo
+
+// http://docs.mongodb.org/manual/tutorial/install-mongodb-on-amazon/
+// sudo yum install -y mongodb-org
+// sudo service mongod start
+
+### Install Lux
+* cd /var/www/html/
 * git clone https://github.com/PhiladelphiaGameLab/<repo>.git Main
 * git clone https://github.com/<username>/<repo>.git <name>
+
+### Install/Set-up Apache
+* sudo yum install -y httpd
+* sudo yum install -y httpd-devel
+* sudo service httpd start 
+
+### Install php/Mongoclient
+* sudo yum install -y php.x86_64
+* sudo yum install -y php-devel
+* sudo yum install -y openssl-devel
+* sudo yum install -y php-pecl-apc
+* sudo pecl install mongo
+* echo 'extension=mongo.so' | sudo tee -a /etc/php.ini
+* sudo service httpd restart
+* php /var/www/html/Lux/tests/t_setup.php alpha59 Jake developer
+ 
+### Install Node.js/npm
+* curl --silent --location https://rpm.nodesource.com/setup | bash -
+* sudo yum install -y nodejs
+* sudo npm install express -g // test if npm was installed with nodejs
+
+* git clone https://github.com/isaacs/npm.git
+* cd npm
+* sudo make install
+* sudo npm install express -g
+* sudo npm install forever -g
+
+---
+
+### Install Neo4j
+* curl -OL http://dist.neo4j.org/neo4j-community-2.0.3-unix.tar.gz
+* tar -zxvf  neo4j-community-2.0.3-unix.tar.gz
+
+### Install curlpp
+* git clone https://github.com/datacratic/curlpp.git
+* cd curlpp
+* cmake CMakeLists.txt
 
 ### Install System Boost
 * cd /usr/local
@@ -59,54 +117,9 @@ or
 
 
 ### Install Mongo driver (and c++)
-
 * git clone https://github.com/mongodb/mongo-cxx-driver.git mongo
 * cd mongo
 * git checkout 26compat
 * sudo yum install scons
 * cd mongo
 * sudo scons install-mongoclient --full --use-system-boost
-
-
-### Install Mongo
-* curl -O http://downloads.mongodb.org/linux/mongodb-linux-x86_64-2.6.1.tgz
-* tar -zxvf mongodb-linux-x86_64-2.6.1.tgz
-* mkdir mongodb
-* sudo mv mongodb-linux-x86_64-2.6.1/ mongodb
-* mkdir data
-* cd data
-* mkdir db
-* cd .. (twice)
-* /home/ec2-user/mongodb/mongodb-linux-x86_64-2.6.1/bin/mongod --dbpath /home/ec2-user/data/db
-* startMongo
-
-### Install Neo4j
-* curl -OL http://dist.neo4j.org/neo4j-community-2.0.3-unix.tar.gz
-* tar -zxvf  neo4j-community-2.0.3-unix.tar.gz
-
-### Install curlpp
-* git clone https://github.com/datacratic/curlpp.git
-* cd curlpp
-* cmake CMakeLists.txt
-
-### Install/Set-up Apache
-* curl -OL http://www.gtlib.gatech.edu/pub/apache//httpdhttpd-2.4.9.tar.gz
-* gzip -d httpd-2.4.9.tar.gz
-* tar xvf httpd-2.4.9.tar
-* rm -rf httpd-*.tar
-* cd httpd-2.4.9
-* curl -OL http://apache.arvixe.com//apr/apr-1.5.1.tar.gz
-* gzip -d apr-1.5.1.tar.gz
-* tar xvf apr-1.5.1.tar
-* cp apr-1.5.1 ./srclib/apr -r
-* curl -OL http://apache.arvixe.com//apr/apr-util-1.5.3.tar.gz
-* gzip -d apr-util-1.5.3.tar.gz
-* tar xvf apr-util-1.5.3.tar
-* cp apr-util-1.5.3 ./srclib/apr-util -r
-* rm -rf apr-*
-* ./configure
-* make
-* make install
-* vim conf/httpd.conf
-* bin/apachectl -k start
-
