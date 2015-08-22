@@ -117,6 +117,7 @@ sudo pecl install mongo
 # Correct set-up files
 echo $'\nextension=mongo.so' | sudo tee -a /etc/php.ini
 sudo sed -i '/secure_path/ s/$/:usr\/local\/bin/' /etc/sudoers
+sudo sed -i '/display_errors/ s/Off/On/g' /etc/php.ini
 
 # Install npm 
 git clone https://github.com/isaacs/npm.git 
