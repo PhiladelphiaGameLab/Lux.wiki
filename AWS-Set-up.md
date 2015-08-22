@@ -57,10 +57,12 @@ or
 * sudo service httpd start 
 
 ### Install php/Mongoclient
-* sudo yum install -y php.x86_64
-* sudo yum install -y php-devel
-* sudo yum install -y openssl-devel
-* sudo yum install -y php-pecl-apc
+* sudo yum install -y php56w 
+* sudo yum install -y php56w-opcache 
+* sudo yum install -y php56w-devel 
+* sudo yum install -y php56w-common 
+* sudo yum install -y openssl-devel 
+* sudo yum install -y php56w-pecl-apcu
 * sudo pecl install mongo
 * echo 'extension=mongo.so' | sudo tee -a /etc/php.ini
 * sudo service httpd restart
@@ -89,6 +91,9 @@ sudo yum update;
 ## This should have an arg passed in for the url
 echo -e '[mongodb-org-3.0]\nname=MongoDB Repository\nbaseurl=https://repo.mongodb.org/yum/amazon/2013.03/mongodb-org/3.0/x86_64/\ngpgcheck=0\nenabled=1' | sudo tee /etc/yum.repos.d/mongodb-org-3.0.repo;
 
+rpm -Uvh https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+rpm -Uvh https://mirror.webtatic.com/yum/el7/webtatic-release.rpm
+
 curl --silent --location https://rpm.nodesource.com/setup | bash -
 
 # Install available yum packages
@@ -100,15 +105,17 @@ sudo yum install -y lynx
 sudo yum install -y prce-devel 
 sudo yum install -y mongodb-org 
 sudo yum install -y httpd httpd-devel 
-sudo yum install -y php.x86_64
-sudo yum install -y php-devel
-sudo yum install -y openssl-devel
-sudo yum install -y php-pecl-apc
+sudo yum install -y php56w 
+sudo yum install -y php56w-opcache 
+sudo yum install -y php56w-devel 
+sudo yum install -y php56w-common 
+sudo yum install -y openssl-devel 
+sudo yum install -y php56w-pecl-apcu
 sudo yum install -y nodejs
 sudo pecl install mongo
 
 # Correct set-up files
-echo 'extension=mongo.so' | sudo tee -a /etc/php.ini
+echo $'\nextension=mongo.so' | sudo tee -a /etc/php.ini
 sudo sed -i '/secure_path/ s/$/:usr\/local\/bin/' /etc/sudoers
 
 # Install npm 
